@@ -1,0 +1,41 @@
+package net.xuwu.jeitofucraft.mixin;
+
+import baguchan.tofucraft.compat.jei.TofuPotCategory;
+import baguchan.tofucraft.recipe.TofuPotRecipe;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.xuwu.jeitofucraft.JeiTofuCraftMod;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(value = TofuPotCategory.class, remap = false)
+public abstract class TofuPotCategoryMixin {
+    @Unique
+    private static final ResourceLocation JEI_TOFUCRAFT$FLAME_TEX =
+            new ResourceLocation(JeiTofuCraftMod.MOD_ID, "textures/gui/flame.png");
+
+    @Inject(method = "draw(Lbaguchan/tofucraft/recipe/TofuPotRecipe;Lmezz/jei/api/gui/ingredient/IRecipeSlotsView;Lnet/minecraft/client/gui/GuiGraphics;DD)V", at = @At("TAIL"), remap = false)
+    private void jeiTofucraft$drawHeatAndTime(
+            TofuPotRecipe recipe,
+            IRecipeSlotsView recipeSlotsView,
+            GuiGraphics guiGraphics,
+            double mouseX,
+            double mouseY,
+            CallbackInfo ci
+    ) {
+        Font font = Minecraft.getInstance().font;
+        guiGraphics.blit(JEI_TOFUCRAFT$FLAME_TEX, 66, 53, 0, 0, 14, 14, 14, 14);
+        int seconds = Math.max(1, recipe.getCookTime() / 20);
+        guiGraphics.drawString(font, seconds + "s", 83, 56, 0x555555, false);
+
+        Component heat = Component.translatable("jei_tofucraft.hint.tofu_pot_heat");
+        guiGraphics.drawString(font, heat, 64, 69, 0xA84300, false);
+    }
+}
