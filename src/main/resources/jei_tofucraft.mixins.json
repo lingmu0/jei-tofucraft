@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.xuwu.jeitofucraft.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "TofuEnergyMapAccessor",
+    "BitternCategoryMixin",
+    "HardenCategoryMixin",
+    "TFRecipeCategoryMixin",
+    "TofuPotCategoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
